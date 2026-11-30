@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohd Nur Qhuzairey bin Ruslan — Software Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Mohd Nur Qhuzairey bin Ruslan (GitHub: Qhuzai4), Final-Year Software Engineering student at UMPSA specializing in Full-Stack Web Development & Data Analytics." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Palette & Typography Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            hairline: '#E5E7EB',
+            primary: '#111827',
+            secondary: '#4B5563',
+            slatebrand: '#0F172A',
+            accent: '#1D4ED8',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas text-primary font-sans antialiased selection:bg-slatebrand selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY MINIMALIST TOP NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Name -->
+        <a href="#top" class="text-lg font-bold tracking-tight text-primary hover:text-accent transition-colors">
+          Qhuzairey
+        </a>
+
+        <!-- Desktop Anchor Links & GitHub Action -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-7">
+          <a href="#projects" class="text-sm font-medium text-secondary hover:text-primary transition-colors">Projects</a>
+          <a href="#skills-credentials" class="text-sm font-medium text-secondary hover:text-primary transition-colors">Skills &amp; Credentials</a>
+          <a href="#contact" class="text-sm font-medium text-secondary hover:text-primary transition-colors">Contact</a>
+          <a
+            href="https://github.com/Qhuzai4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-slatebrand text-white text-xs font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button (Typographic, Zero Icons) -->
+        <div class="flex items-center gap-2.5 md:hidden">
+          <a
+            href="https://github.com/Qhuzai4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-slatebrand text-white text-xs font-medium"
+          >
+            GitHub
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs font-medium text-primary hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-surface px-4 py-3 space-y-1">
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-canvas">Projects</a>
+      <a href="#skills-credentials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-canvas">Skills &amp; Credentials</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-canvas">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-3xl">
+        <!-- Availability Status Pill with Subtle Pulsing Green Dot -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-primary mb-6">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>Available for Internship — Starting 22 February 2027</span>
+        </div>
+
+        <!-- Headline & Subheadline -->
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-primary leading-tight mb-4">
+          Mohd Nur Qhuzairey
+        </h1>
+        <p class="text-lg sm:text-xl font-medium text-primary/90 leading-snug mb-5">
+          Final-Year Software Engineering Student at Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)
+        </p>
+
+        <!-- Concise Bio -->
+        <p class="text-base text-secondary leading-relaxed mb-8">
+          Specializing in full-stack web development, relational database systems, and applied data analytics (CGPA 3.56, 4x Dean's List). I focus on translating real-world operational workflows into clean, reliable, and well-tested software applications.
+        </p>
+
+        <!-- Aligned Primary & Secondary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="Mohd_Nur_Qhuzairey_Bin_Ruslan_Resume.pdf"
+            download
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-slatebrand text-white text-sm font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+          >
+            Download Resume (PDF)
+          </a>
+          <a
+            href="https://github.com/Qhuzai4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-surface border border-hairline text-primary text-sm font-medium hover:border-slate-300 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+          >
+            GitHub (Qhuzai4)
+          </a>
+          <a
+            href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-surface border border-hairline text-primary text-sm font-medium hover:border-slate-300 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FEATURED PROJECTS SECTION WITH INTERACTIVE CATEGORY FILTERS
+         ===================================================================== -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Engineering Portfolio</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-filter="All"
+            class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slatebrand text-white border border-slatebrand transition-colors"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="Web & Systems"
+            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-hairline hover:text-primary hover:border-slate-300 transition-colors"
+          >
+            Web &amp; Systems
+          </button>
+          <button
+            type="button"
+            data-filter="Data & ML"
+            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-hairline hover:text-primary hover:border-slate-300 transition-colors"
+          >
+            Data &amp; ML
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Equal-Height Project Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: E-SPBT Management System -->
+        <article
+          data-category="Web & Systems"
+          class="project-card flex flex-col h-full bg-surface border border-hairline rounded-xl p-6 transition-colors hover:border-slate-300"
+        >
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-lg font-semibold text-primary leading-snug">
+              E-SPBT Management System
+            </h3>
+            <!-- Status Pill: Deployed (Soft Green) -->
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              <span>Deployed</span>
+            </span>
+          </div>
+
+          <p class="text-sm text-secondary leading-relaxed mb-5">
+            Web-based textbook distribution and inventory management system developed for SMK Indera Shahbandar, automating loan tracking with QR code scanning and descriptive analytics dashboards.
+          </p>
+
+          <!-- Clean Tech Stack Tags -->
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">PHP</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Laravel</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Bootstrap</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">QR Code</span>
+          </div>
+
+          <!-- Bottom-Aligned Card Footer -->
+          <div class="mt-auto pt-4 border-t border-hairline flex items-center gap-3">
+            <button
+              type="button"
+              data-project-id="espbt"
+              class="case-study-btn flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slatebrand text-white text-xs font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+            >
+              View Case Study
+            </button>
+            <a
+              href="https://github.com/Qhuzai4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface border border-hairline text-primary text-xs font-medium hover:bg-canvas transition-colors"
+            >
+              GitHub Repo
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Student Health Monitoring & Early Detection System -->
+        <article
+          data-category="Data & ML"
+          class="project-card flex flex-col h-full bg-surface border border-hairline rounded-xl p-6 transition-colors hover:border-slate-300"
+        >
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-lg font-semibold text-primary leading-snug">
+              Student Health Monitoring &amp; Early Detection System
+            </h3>
+            <!-- Status Pill: ML Pipeline (Soft Blue) -->
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true"></span>
+              <span>ML Pipeline</span>
+            </span>
+          </div>
+
+          <p class="text-sm text-secondary leading-relaxed mb-5">
+            End-to-end machine learning web application predicting student health and stress risks from lifestyle indicators, comparing Logistic Regression and Random Forest classifiers with real-time Streamlit inference.
+          </p>
+
+          <!-- Clean Tech Stack Tags -->
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Pandas</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">NumPy</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Scikit-Learn</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Streamlit</span>
+          </div>
+
+          <!-- Bottom-Aligned Card Footer -->
+          <div class="mt-auto pt-4 border-t border-hairline flex items-center gap-3">
+            <button
+              type="button"
+              data-project-id="health-ml"
+              class="case-study-btn flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slatebrand text-white text-xs font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+            >
+              View Case Study
+            </button>
+            <a
+              href="https://github.com/Qhuzai4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface border border-hairline text-primary text-xs font-medium hover:bg-canvas transition-colors"
+            >
+              GitHub Repo
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: FK Postgraduate Presentation System (FKPPS) -->
+        <article
+          data-category="Web & Systems"
+          class="project-card flex flex-col h-full bg-surface border border-hairline rounded-xl p-6 transition-colors hover:border-slate-300"
+        >
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-lg font-semibold text-primary leading-snug">
+              FK Postgraduate Presentation System (FKPPS)
+            </h3>
+            <!-- Status Pill: Documented (Soft Slate) -->
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-slate-500" aria-hidden="true"></span>
+              <span>Documented</span>
+            </span>
+          </div>
+
+          <p class="text-sm text-secondary leading-relaxed mb-5">
+            Enterprise academic evaluation module featuring automated email notification event listeners for Module 4 (Manage Evaluations and Reporting), backed by formal Software Design Description and Requirement Traceability Matrix documentation.
+          </p>
+
+          <!-- Clean Tech Stack Tags -->
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">PHP</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Laravel</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">Event Listeners</span>
+            <span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary">SDD / RTM</span>
+          </div>
+
+          <!-- Bottom-Aligned Card Footer -->
+          <div class="mt-auto pt-4 border-t border-hairline flex items-center gap-3">
+            <button
+              type="button"
+              data-project-id="fkpps"
+              class="case-study-btn flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slatebrand text-white text-xs font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+            >
+              View Case Study
+            </button>
+            <a
+              href="https://github.com/Qhuzai4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface border border-hairline text-primary text-xs font-medium hover:bg-canvas transition-colors"
+            >
+              GitHub Repo
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SKILLS & CREDENTIALS SECTION (3-COLUMN STRUCTURED GRID)
+         ===================================================================== -->
+    <section id="skills-credentials" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Capabilities &amp; Verification</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary">Skills &amp; Credentials</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Column 1: Web & Backend Development -->
+        <div class="bg-surface border border-hairline rounded-xl p-6">
+          <h3 class="text-base font-semibold text-primary pb-3 mb-4 border-b border-hairline">
+            Web &amp; Backend Development
+          </h3>
+          <ul class="space-y-2.5 text-sm text-secondary">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>MySQL</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Bootstrap</li>
+            <li>REST APIs</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Data Analytics & Programming -->
+        <div class="bg-surface border border-hairline rounded-xl p-6">
+          <h3 class="text-base font-semibold text-primary pb-3 mb-4 border-b border-hairline">
+            Data Analytics &amp; Programming
+          </h3>
+          <ul class="space-y-2.5 text-sm text-secondary">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Scikit-Learn</li>
+            <li>Streamlit</li>
+            <li>Java</li>
+            <li>SQL Querying</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Academic & Professional Credentials -->
+        <div class="bg-surface border border-hairline rounded-xl p-6">
+          <h3 class="text-base font-semibold text-primary pb-3 mb-4 border-b border-hairline">
+            Academic &amp; Professional Credentials
+          </h3>
+          <ul class="space-y-3 text-sm text-secondary leading-snug">
+            <li class="font-medium text-primary">
+              B.Comp.Sc. (Software Engineering) with Honours — UMPSA (CGPA 3.56, 4x Dean's List)
+            </li>
+            <li>ASEAN Foundation AI Career Readiness Certified</li>
+            <li>Competency-Based Software Engineering (Requirement Testing) — ATVET UMPSA</li>
+            <li>Cisco Networking Academy (Data Communication &amp; Networking)</li>
+            <li>English Proficiency: EF SET C2 Proficient (83/100) &amp; MUET Band 4.5</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CONTACT & FOOTER SECTION
+         ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="bg-surface border border-hairline rounded-xl p-6 sm:p-8">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Industrial Training 2027</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-primary mb-3">
+            Available for 6-Month Internship
+          </h2>
+          <p class="text-sm text-secondary leading-relaxed">
+            Seeking a 6-month Industrial Training placement starting <strong class="font-semibold text-primary">22 February 2027</strong> in Software Engineering, Full-Stack Web Development, Data Analytics, or AI Engineering.
+          </p>
+        </div>
+
+        <!-- Direct Contact & Copy Email Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Email + Copy Button -->
+          <div class="sm:col-span-2 p-4 rounded-lg bg-canvas border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="block text-xs font-medium uppercase tracking-wider text-secondary mb-1">Email</span>
+              <a
+                href="mailto:qhuzaireyruslan40@gmail.com"
+                class="text-sm font-semibold text-primary hover:text-accent break-all"
+              >
+                qhuzaireyruslan40@gmail.com
+              </a>
+            </div>
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-medium text-primary hover:border-slate-300 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+            >
+              <span id="copy-btn-label">Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Phone -->
+          <div class="p-4 rounded-lg bg-canvas border border-hairline">
+            <span class="block text-xs font-medium uppercase tracking-wider text-secondary mb-1">Phone</span>
+            <a href="https://github.com/Qhuzai4" class="text-sm font-semibold text-primary hover:text-accent">
+              (removed)
+            </a>
+          </div>
+
+          <!-- Profiles -->
+          <div class="p-4 rounded-lg bg-canvas border border-hairline">
+            <span class="block text-xs font-medium uppercase tracking-wider text-secondary mb-1">Profiles</span>
+            <div class="flex items-center gap-3 text-sm font-semibold text-primary">
+              <a
+                href="https://github.com/Qhuzai4"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition-colors"
+              >
+                GitHub
+              </a>
+              <span class="text-hairline" aria-hidden="true">/</span>
+              <a
+                href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition-colors"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-hairline bg-surface">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-secondary">
+      <p>&copy; 2026 Mohd Nur Qhuzairey bin Ruslan &middot; Hosted on Qhuzai4.github.io</p>
+      <div class="flex items-center space-x-5">
+        <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">LinkedIn</a>
+        <a href="#top" class="hover:text-primary transition-colors">Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       KEYBOARD-ACCESSIBLE CASE STUDY MODAL DIALOG
+       ===================================================================== -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto"
+  >
+    <!-- Modal Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-2xl bg-surface border border-hairline rounded-2xl shadow-xl p-6 sm:p-8 z-10">
+        <!-- Modal Header -->
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+          <div>
+            <div id="modal-status-wrapper" class="mb-2"></div>
+            <h3 id="modal-title" class="text-xl font-bold text-primary leading-snug"></h3>
+          </div>
+          <button
+            id="modal-close-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-canvas border border-hairline text-xs font-medium text-primary hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            Close
+          </button>
+        </div>
+
+        <!-- Modal Body: 4 Engineering Case Study Sections -->
+        <div class="py-5 space-y-5 text-sm">
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-1.5">Problem Statement</h4>
+            <p id="modal-problem" class="text-secondary leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-1.5">Engineering Architecture</h4>
+            <p id="modal-architecture" class="text-secondary leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-1.5">Key Outcomes</h4>
+            <p id="modal-outcomes" class="text-secondary leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-1.5">Verification &amp; Testing</h4>
+            <p id="modal-testing" class="text-secondary leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-2">Technologies</h4>
+            <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-end gap-3">
+          <button
+            id="modal-done-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-surface border border-hairline text-xs font-medium text-primary hover:bg-canvas transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            Close
+          </button>
+          <a
+            id="modal-repo-link"
+            href="https://github.com/Qhuzai4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slatebrand text-white text-xs font-medium hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            GitHub Repository (@Qhuzai4)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. Case Study Data Repository
+         ------------------------------------------------------------------- */
+      const CASE_STUDIES = {
+        espbt: {
+          title: 'E-SPBT Management System',
+          statusLabel: 'Deployed',
+          pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          dotClass: 'bg-emerald-500',
+          problem:
+            'Manual paper-based SPBT textbook tracking at SMK Indera Shahbandar caused delays and inventory discrepancies during annual loan and return cycles.',
+          architecture:
+            'MVC architecture in Laravel with a normalized MySQL schema, Bootstrap UI, role-based access for teachers and prefects, and QR scan workflows alongside descriptive analytics dashboards.',
+          outcomes:
+            'Streamlined textbook circulation and real-time stock reporting across classes and academic years.',
+          testing:
+            'Executed structured test cases and live User Acceptance Testing (UAT) directly with SMKIS teachers and student prefects.',
+          stack: ['PHP', 'Laravel', 'MySQL', 'Bootstrap', 'QR Code']
+        },
+        'health-ml': {
+          title: 'Student Health Monitoring & Early Detection System',
+          statusLabel: 'ML Pipeline',
+          pillClass: 'bg-blue-50 text-blue-800 border-blue-200',
+          dotClass: 'bg-blue-600',
+          problem:
+            'Delayed identification of student burnout and health risks from daily lifestyle patterns limited early institutional support.',
+          architecture:
+            'Pandas data cleaning and exploratory data analysis (EDA), NumPy numerical feature array transformations, and train-test validation comparing Logistic Regression and Random Forest prioritizing Recall, deployed on Streamlit Community Cloud.',
+          outcomes:
+            'Delivered instant real-time risk scoring from user-submitted lifestyle inputs along with IEEE-formatted technical documentation.',
+          testing:
+            'Performed cross-metric evaluation across Accuracy, Precision, Recall, and F1-score, plus input boundary testing on live inference forms.',
+          stack: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Streamlit']
+        },
+        fkpps: {
+          title: 'FK Postgraduate Presentation System (FKPPS)',
+          statusLabel: 'Documented',
+          pillClass: 'bg-slate-100 text-slate-700 border-slate-300',
+          dotClass: 'bg-slate-500',
+          problem:
+            'Manual follow-ups during postgraduate proposal defense evaluations caused communication bottlenecks between candidates, supervisors, and examiners.',
+          architecture:
+            'Event-driven email notification listeners in Laravel integrated into Module 4 (Manage Evaluations and Reporting) workflows, mapped via a bidirectional Requirement Traceability Matrix (RTM).',
+          outcomes:
+            'Automated stakeholder notifications upon examiner feedback submission and produced complete Chapter 4/5 Software Design Description (SDD) architecture tables.',
+          testing:
+            'Conducted end-to-end notification trigger testing and formal requirement traceability verification across controllers and Blade views.',
+          stack: ['PHP', 'Laravel', 'MySQL', 'Event Listeners', 'SDD / RTM']
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         2. Mobile Navigation Toggle
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenuState(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.textContent = isOpen ? 'Close' : 'Menu';
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+          setMobileMenuState(!isCurrentlyOpen);
+        });
+      }
+
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenuState(false);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         3. Interactive Project Category Filtering
+         ------------------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selectedCategory = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active', 'bg-slatebrand', 'text-white', 'border-slatebrand');
+            b.classList.add('bg-surface', 'text-secondary', 'border-hairline');
+          });
+
+          btn.classList.add('active', 'bg-slatebrand', 'text-white', 'border-slatebrand');
+          btn.classList.remove('bg-surface', 'text-secondary', 'border-hairline');
+
+          projectCards.forEach(function (card) {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedCategory === 'All' || cardCategory === selectedCategory) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         4. Keyboard-Accessible Case Study Modal
+         ------------------------------------------------------------------- */
+      const modal = document.getElementById('case-study-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      const modalStatusWrapper = document.getElementById('modal-status-wrapper');
+      const modalTitle = document.getElementById('modal-title');
+      const modalProblem = document.getElementById('modal-problem');
+      const modalArchitecture = document.getElementById('modal-architecture');
+      const modalOutcomes = document.getElementById('modal-outcomes');
+      const modalTesting = document.getElementById('modal-testing');
+      const modalStack = document.getElementById('modal-stack');
+      const caseStudyButtons = document.querySelectorAll('.case-study-btn');
+
+      let lastFocusedElement = null;
+
+      function openCaseStudyModal(projectId) {
+        const project = CASE_STUDIES[projectId];
+        if (!project) return;
+
+        lastFocusedElement = document.activeElement;
+
+        // Build clean status badge inside modal
+        modalStatusWrapper.innerHTML = '';
+        const pill = document.createElement('span');
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ' + project.pillClass;
+
+        const dot = document.createElement('span');
+        dot.className = 'h-1.5 w-1.5 rounded-full ' + project.dotClass;
+        dot.setAttribute('aria-hidden', 'true');
+
+        const label = document.createElement('span');
+        label.textContent = project.statusLabel;
+
+        pill.appendChild(dot);
+        pill.appendChild(label);
+        modalStatusWrapper.appendChild(pill);
+
+        // Populate text sections
+        modalTitle.textContent = project.title;
+        modalProblem.textContent = project.problem;
+        modalArchitecture.textContent = project.architecture;
+        modalOutcomes.textContent = project.outcomes;
+        modalTesting.textContent = project.testing;
+
+        // Populate tech stack pills
+        modalStack.innerHTML = '';
+        project.stack.forEach(function (item) {
+          const tag = document.createElement('span');
+          tag.className = 'px-2.5 py-1 rounded-md bg-canvas border border-hairline text-xs font-medium text-secondary';
+          tag.textContent = item;
+          modalStack.appendChild(tag);
+        });
+
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        modalCloseBtn.focus();
+      }
+
+      function closeCaseStudyModal() {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      caseStudyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openCaseStudyModal(btn.getAttribute('data-project-id'));
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeCaseStudyModal);
+      modalDoneBtn.addEventListener('click', closeCaseStudyModal);
+      modalBackdrop.addEventListener('click', closeCaseStudyModal);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeCaseStudyModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         5. Copy Email Action (Iframe-Safe via document.execCommand)
+         ------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const EMAIL_ADDRESS = 'qhuzaireyruslan40@gmail.com';
+      let copyResetTimeout = null;
+
+      function copyToClipboard(text) {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.top = '-9999px';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempTextarea);
+        return copied;
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          copyToClipboard(EMAIL_ADDRESS);
+
+          copyBtnLabel.textContent = 'Copied';
+          copyEmailBtn.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+
+          if (copyResetTimeout) {
+            clearTimeout(copyResetTimeout);
+          }
+
+          copyResetTimeout = setTimeout(function () {
+            copyBtnLabel.textContent = 'Copy Email';
+            copyEmailBtn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
