@@ -324,16 +324,17 @@
             <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4">
               <div class="min-w-0">
                 <span class="block text-[11px] uppercase tracking-wider text-indigo-100">Email</span>
-                <a href="mailto:qhuzaireyruslan40@gmail.com" class="font-semibold break-all hover:underline">qhuzaireyruslan40@gmail.com</a>
+                <!-- Email is assembled by JavaScript so spam bots can't scrape it from the HTML -->
+                <a id="email-link" href="#contact" class="font-semibold break-all hover:underline">qhuzaireyruslan40 [at] gmail [dot] com</a>
               </div>
               <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-indigo-700 text-xs font-semibold hover:bg-indigo-50 transition-colors">
                 <span id="copy-btn-label">Copy</span>
               </button>
             </div>
             <div class="grid sm:grid-cols-2 gap-3">
-              <a href="https://github.com/Qhuzai4" class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4 hover:bg-white/15 transition-colors">
-                <span class="block text-[11px] uppercase tracking-wider text-indigo-100">Phone</span>
-                <span class="font-semibold">(removed)</span>
+              <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4 hover:bg-white/15 transition-colors">
+                <span class="block text-[11px] uppercase tracking-wider text-indigo-100">GitHub</span>
+                <span class="font-semibold">@Qhuzai4 ↗</span>
               </a>
               <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4 hover:bg-white/15 transition-colors">
                 <span class="block text-[11px] uppercase tracking-wider text-indigo-100">LinkedIn</span>
@@ -683,7 +684,10 @@
       /* ---------------------------------------------------------------
          Copy email
          --------------------------------------------------------------- */
-      var EMAIL = 'qhuzaireyruslan40@gmail.com';
+      var EMAIL = ['qhuzaireyruslan40', 'gmail.com'].join(String.fromCharCode(64));
+      var emailLink = document.getElementById('email-link');
+      emailLink.textContent = EMAIL;
+      emailLink.href = 'mai' + 'lto:' + EMAIL;
       var copyBtn = document.getElementById('copy-email-btn');
       var copyLabel = document.getElementById('copy-btn-label');
       var copyTimer = null;
