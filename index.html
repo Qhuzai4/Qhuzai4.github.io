@@ -471,7 +471,10 @@
           architecture: 'Pandas data cleaning and EDA, NumPy feature transformations, and train-test validation comparing Logistic Regression and Random Forest prioritising Recall, deployed on Streamlit Community Cloud.',
           outcomes: 'Delivered instant real-time risk scoring from user-submitted lifestyle inputs along with IEEE-formatted technical documentation.',
           testing: 'Cross-metric evaluation across Accuracy, Precision, Recall and F1-score, plus input boundary testing on live inference forms.',
-          stack: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Streamlit']
+          stack: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Streamlit'],
+          images: [
+            { src: 'images/health/prediction.webp', caption: 'Streamlit app: enter daily lifestyle metrics and get an instant health-risk prediction' }
+          ]
         },
         {
           id: 'fkpps',
@@ -536,7 +539,7 @@
           cover.appendChild(img);
           var badge = el('span', 'absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium backdrop-blur');
           badge.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>';
-          badge.appendChild(document.createTextNode(p.images.length + ' screenshots'));
+          badge.appendChild(document.createTextNode(p.images.length + (p.images.length === 1 ? ' screenshot' : ' screenshots')));
           cover.appendChild(badge);
           card.appendChild(cover);
         } else {
