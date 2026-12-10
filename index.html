@@ -2,40 +2,27 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mohd Nur Qhuzairey bin Ruslan — Software Engineering Portfolio</title>
   <meta name="description" content="Portfolio of Mohd Nur Qhuzairey bin Ruslan (GitHub: Qhuzai4), Final-Year Software Engineering student at UMPSA specializing in Full-Stack Web Development & Data Analytics." />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="theme-color" content="#101422" />
 
-  <!-- Apply saved / system theme before paint to avoid a flash -->
-  <script>
-    (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('qz-theme'); } catch (e) {}
-      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
+          fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'] },
           colors: {
-            ink: { 950: '#0B1020', 900: '#111827', 800: '#1A2234', 700: '#273149' },
+            ink: '#101422',      // background
+            panel: '#171B2B',    // card background (between ink and line)
+            line: '#272B3B',     // surfaces, borders
+            ice: '#A8DCE7',      // accent
+            mute: '#97A0B4',     // secondary text
           },
         },
       },
@@ -43,178 +30,145 @@
   </script>
 
   <style>
-    /* Soft background glow behind the hero */
-    .hero-glow {
-      background:
-        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
-        radial-gradient(500px circle at 85% 20%, rgba(14, 165, 233, 0.16), transparent 60%);
-    }
-    .dark .hero-glow {
-      background:
-        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.25), transparent 60%),
-        radial-gradient(500px circle at 85% 20%, rgba(14, 165, 233, 0.18), transparent 60%);
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
-    }
-    .text-gradient {
-      background: linear-gradient(90deg, #6366F1, #0EA5E9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    body { background: #101422; }
+    ::selection { background: #A8DCE7; color: #101422; }
+
+    /* Soft accent glow behind the hero */
+    .glow {
+      background: radial-gradient(520px circle at 50% 0%, rgba(168, 220, 231, 0.14), transparent 70%);
     }
 
-    /* Reveal-on-scroll */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.is-visible { opacity: 1; transform: none; }
+    /* Cursor spotlight on cards (position set from JS) */
+    .spot { position: relative; isolation: isolate; }
+    .spot::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0;
+      background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(168, 220, 231, 0.10), transparent 60%);
+      transition: opacity .3s ease;
+    }
+    .spot:hover::before { opacity: 1; }
 
-    /* Project card pop-in when filtering */
-    @keyframes cardIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
-    .card-in { animation: cardIn .35s ease both; }
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .pop { animation: pop .3s ease both; }
+
+    /* Progress ring */
+    .ring-track { stroke: #272B3B; }
+    .ring-bar { stroke: #A8DCE7; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    :focus-visible { outline: 2px solid #A8DCE7; outline-offset: 3px; border-radius: 10px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .card-in, .animate-ping { animation: none !important; }
       html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pop, .animate-ping { animation: none !important; }
+      .ring-bar { transition: none; }
     }
   </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-ink-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
-
-  <!-- Scroll progress bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 z-[60] h-0.5 w-0 bg-gradient-to-r from-indigo-500 to-sky-500"></div>
+<body class="bg-ink text-white font-sans antialiased">
 
   <!-- =====================================================================
-       NAVIGATION
+       TOP BAR (desktop nav; on mobile just logo + resume)
        ===================================================================== -->
-  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-transparent transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="#top" class="group flex items-center gap-2.5">
-          <span class="grid place-items-center h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 group-hover:rotate-6 transition-transform">Q</span>
-          <span class="font-semibold tracking-tight">Qhuzairey</span>
-        </a>
+  <header id="topbar" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5" aria-label="Back to top">
+        <span class="grid place-items-center h-9 w-9 rounded-xl bg-ice text-ink font-extrabold">Q</span>
+        <span class="font-semibold tracking-tight hidden sm:block">Qhuzairey</span>
+      </a>
 
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 px-1.5 py-1 backdrop-blur">
-          <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
-          <a href="#skills-credentials" data-nav="skills-credentials" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
-          <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
-        </nav>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-panel/80 border border-line backdrop-blur">
+        <a href="#home" data-nav="home" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-mute hover:text-white transition-colors">Home</a>
+        <a href="#projects" data-nav="projects" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-mute hover:text-white transition-colors">Projects</a>
+        <a href="#skills" data-nav="skills" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-mute hover:text-white transition-colors">Skills</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-mute hover:text-white transition-colors">Contact</a>
+      </nav>
 
-        <div class="flex items-center gap-2">
-          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="grid place-items-center h-9 w-9 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-colors">
-            <!-- moon -->
-            <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <!-- sun -->
-            <svg class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </button>
-          <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium hover:opacity-90 transition-opacity">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            GitHub
-          </a>
-          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="md:hidden grid place-items-center h-9 w-9 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5">
-            <svg id="menu-icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <svg id="menu-icon-close" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-ink-950/95 backdrop-blur px-4 py-3 space-y-1">
-      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
-      <a href="#skills-credentials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Skills &amp; Credentials</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Contact</a>
-      <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">GitHub ↗</a>
+      <a href="Mohd_Nur_Qhuzairey_Bin_Ruslan_Resume.pdf" download class="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-line bg-panel/80 backdrop-blur text-sm font-medium hover:border-ice/60 hover:text-ice transition-colors">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Resume
+      </a>
     </div>
   </header>
 
-  <main id="top">
+  <main>
 
     <!-- =====================================================================
-         HERO
+         HOME
          ===================================================================== -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 hero-glow" aria-hidden="true"></div>
-      <div class="absolute inset-0 grid-bg" aria-hidden="true"></div>
+    <section id="home" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 scroll-mt-16">
+      <div class="absolute inset-0 glow pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
-          <div class="reveal">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs font-medium text-emerald-800 dark:text-emerald-300 mb-7">
-              <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Available for internship · from 22 Feb 2027
-            </div>
+      <div class="relative max-w-5xl mx-auto px-5">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-panel border border-line text-xs font-medium text-mute mb-7">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ice opacity-60"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-ice"></span>
+            </span>
+            Open to internship · from 22 Feb 2027
+          </div>
 
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] mb-5">
-              Hi, I'm Qhuzairey.<br />
-              <span class="text-gradient">I build software that fits real workflows.</span>
-            </h1>
+          <p class="text-mute mb-3">Hi, I'm Mohd Nur Qhuzairey 👋</p>
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] max-w-3xl">
+            I build software that fits <span class="text-ice">real workflows.</span>
+          </h1>
+          <p class="mt-6 text-lg text-mute leading-relaxed max-w-2xl">
+            Final-year Software Engineering student at UMPSA, focused on full-stack web development, relational databases and applied data analytics.
+          </p>
 
-            <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-8">
-              Final-year Software Engineering student at <span class="font-medium text-slate-900 dark:text-slate-200">UMPSA</span>, focused on full-stack web development, relational databases and applied data analytics — turning everyday operations into clean, reliable, well-tested applications.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3">
-              <a href="Mohd_Nur_Qhuzairey_Bin_Ruslan_Resume.pdf" download class="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all">
-                <svg class="h-4 w-4 group-hover:translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-                Download Resume
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="group inline-flex items-center gap-2 h-12 px-6 rounded-full bg-ice text-ink font-semibold hover:bg-white transition-colors">
+              View my work
+              <svg class="h-4 w-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center h-12 px-6 rounded-full border border-line text-white font-semibold hover:border-ice/60 hover:text-ice transition-colors">
+              Get in touch
+            </a>
+            <div class="flex items-center gap-2 ml-1">
+              <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid place-items-center h-12 w-12 rounded-full border border-line text-mute hover:text-ice hover:border-ice/60 transition-colors">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               </a>
-              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm font-semibold hover:border-slate-300 dark:hover:bg-white/10 transition-colors">
-                See my work
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid place-items-center h-11 w-11 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:text-sky-600 transition-colors">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-              </a>
-              <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid place-items-center h-11 w-11 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid place-items-center h-12 w-12 rounded-full border border-line text-mute hover:text-ice hover:border-ice/60 transition-colors">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
               </a>
             </div>
           </div>
+        </div>
 
-          <!-- Profile / stats card -->
-          <div class="reveal lg:justify-self-end w-full max-w-sm">
-            <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-indigo-500/60 via-sky-400/40 to-transparent shadow-2xl shadow-indigo-500/10">
-              <div class="rounded-3xl bg-white/90 dark:bg-ink-900/90 backdrop-blur p-6">
-                <div class="flex items-center gap-4 mb-6">
-                  <div class="grid place-items-center h-14 w-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white text-xl font-bold">MQ</div>
-                  <div>
-                    <p class="font-semibold leading-tight">Mohd Nur Qhuzairey</p>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">bin Ruslan · @Qhuzai4</p>
-                  </div>
-                </div>
-                <dl class="grid grid-cols-3 gap-3 mb-6">
-                  <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-3 text-center">
-                    <dt class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">CGPA</dt>
-                    <dd class="text-xl font-bold" data-count="3.56" data-decimals="2">3.56</dd>
-                  </div>
-                  <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-3 text-center">
-                    <dt class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Dean's List</dt>
-                    <dd class="text-xl font-bold"><span data-count="4">4</span>×</dd>
-                  </div>
-                  <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-3 text-center">
-                    <dt class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">EF SET</dt>
-                    <dd class="text-xl font-bold">C2</dd>
-                  </div>
-                </dl>
-                <div class="font-mono text-xs rounded-xl bg-slate-900 text-slate-300 p-4 leading-relaxed">
-                  <span class="text-sky-400">const</span> me = {<br />
-                  &nbsp;&nbsp;focus: [<span class="text-emerald-400">"Full-Stack"</span>, <span class="text-emerald-400">"Data"</span>],<br />
-                  &nbsp;&nbsp;stack: [<span class="text-emerald-400">"Laravel"</span>, <span class="text-emerald-400">"Python"</span>],<br />
-                  &nbsp;&nbsp;openTo: <span class="text-amber-300">"Internship 2027"</span><br />
-                  };
-                </div>
-              </div>
+        <!-- Stat tiles (fitness-app style) -->
+        <div class="reveal mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="spot rounded-3xl bg-panel border border-line p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <svg class="h-12 w-12 sm:h-16 sm:w-16 shrink-0 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-track" cx="32" cy="32" r="27" fill="none" stroke-width="6" />
+              <circle id="cgpa-ring" class="ring-bar" cx="32" cy="32" r="27" fill="none" stroke-width="6" stroke-dasharray="169.6" stroke-dashoffset="169.6" />
+            </svg>
+            <div>
+              <p class="text-2xl font-bold" data-count="3.56" data-decimals="2">3.56</p>
+              <p class="text-xs text-mute">CGPA out of 4.00</p>
             </div>
+          </div>
+          <div class="spot rounded-3xl bg-panel border border-line p-5">
+            <p class="text-2xl">🏅</p>
+            <p class="mt-2 text-2xl font-bold"><span data-count="4">4</span>×</p>
+            <p class="text-xs text-mute">Dean's List</p>
+          </div>
+          <div class="spot rounded-3xl bg-panel border border-line p-5">
+            <p class="text-2xl">💻</p>
+            <p class="mt-2 text-2xl font-bold" data-count="3">3</p>
+            <p class="text-xs text-mute">Featured systems</p>
+          </div>
+          <div class="spot rounded-3xl bg-panel border border-line p-5">
+            <p class="text-2xl">🗣️</p>
+            <p class="mt-2 text-2xl font-bold">C2</p>
+            <p class="text-xs text-mute">EF SET English</p>
           </div>
         </div>
       </div>
@@ -223,74 +177,59 @@
     <!-- =====================================================================
          PROJECTS
          ===================================================================== -->
-    <section id="projects" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+    <section id="projects" class="max-w-5xl mx-auto px-5 py-16 sm:py-24 scroll-mt-16">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-2">Engineering Portfolio</p>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Featured Projects</h2>
-          <p class="mt-2 text-slate-600 dark:text-slate-400">Click any card to read the full case study.</p>
+          <p class="text-sm font-medium text-ice mb-2">Projects</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Things I've built</h2>
+          <p class="mt-2 text-mute">Tap a project to see screenshots and the full case study.</p>
         </div>
-
-        <div role="tablist" aria-label="Filter projects by category" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-          <button type="button" role="tab" aria-selected="true" data-filter="All" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">All</button>
-          <button type="button" role="tab" aria-selected="false" data-filter="Web & Systems" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">Web &amp; Systems</button>
-          <button type="button" role="tab" aria-selected="false" data-filter="Data & ML" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">Data &amp; ML</button>
+        <div role="tablist" aria-label="Filter projects" class="inline-flex self-start p-1 rounded-full bg-panel border border-line">
+          <button type="button" role="tab" data-filter="All" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors">All</button>
+          <button type="button" role="tab" data-filter="Web & Systems" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Web</button>
+          <button type="button" role="tab" data-filter="Data & ML" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Data &amp; ML</button>
         </div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
     </section>
 
     <!-- =====================================================================
          SKILLS & CREDENTIALS
          ===================================================================== -->
-    <section id="skills-credentials" class="scroll-mt-20 border-y border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="reveal mb-10">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-2">Capabilities &amp; Verification</p>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Skills &amp; Credentials</h2>
+    <section id="skills" class="max-w-5xl mx-auto px-5 py-16 sm:py-24 scroll-mt-16">
+      <div class="reveal mb-8">
+        <p class="text-sm font-medium text-ice mb-2">Skills</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">What I work with</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="reveal spot rounded-3xl bg-panel border border-line p-6">
+          <h3 class="text-sm font-medium text-mute mb-4">Web &amp; Backend</h3>
+          <div class="flex flex-wrap gap-2" data-chips="PHP|Laravel|MySQL|HTML5|CSS3|Bootstrap|REST APIs|Git &amp; GitHub"></div>
+        </div>
+        <div class="reveal spot rounded-3xl bg-panel border border-line p-6">
+          <h3 class="text-sm font-medium text-mute mb-4">Data &amp; Programming</h3>
+          <div class="flex flex-wrap gap-2" data-chips="Python|Pandas|NumPy|Scikit-Learn|Streamlit|Java|SQL"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="reveal rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-6">
-            <div class="flex items-center gap-3 mb-5">
-              <span class="grid place-items-center h-10 w-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-              </span>
-              <h3 class="font-semibold">Web &amp; Backend</h3>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">PHP</span><span class="skill-chip">Laravel</span><span class="skill-chip">MySQL</span><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">REST APIs</span><span class="skill-chip">Git &amp; GitHub</span>
-            </div>
-          </div>
-
-          <div class="reveal rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-6">
-            <div class="flex items-center gap-3 mb-5">
-              <span class="grid place-items-center h-10 w-10 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
-              </span>
-              <h3 class="font-semibold">Data &amp; Programming</h3>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-chip">Python</span><span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">Scikit-Learn</span><span class="skill-chip">Streamlit</span><span class="skill-chip">Java</span><span class="skill-chip">SQL Querying</span>
+        <div class="reveal spot md:col-span-2 rounded-3xl bg-panel border border-line p-6">
+          <h3 class="text-sm font-medium text-mute mb-5">Education &amp; Credentials</h3>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-line">
+            <span class="grid place-items-center h-12 w-12 shrink-0 rounded-2xl bg-ice text-ink">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold">B.Comp.Sc. (Software Engineering) with Honours</p>
+              <p class="text-sm text-mute">Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA) · CGPA 3.56 · 4× Dean's List</p>
             </div>
           </div>
-
-          <div class="reveal rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-6">
-            <div class="flex items-center gap-3 mb-5">
-              <span class="grid place-items-center h-10 w-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
-              </span>
-              <h3 class="font-semibold">Credentials</h3>
-            </div>
-            <ul class="space-y-3 text-sm">
-              <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span><span><span class="font-semibold">B.Comp.Sc. (Software Engineering) with Honours</span> — UMPSA · CGPA 3.56, 4× Dean's List</span></li>
-              <li class="flex gap-2.5 text-slate-600 dark:text-slate-400"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>ASEAN Foundation AI Career Readiness Certified</li>
-              <li class="flex gap-2.5 text-slate-600 dark:text-slate-400"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>Competency-Based Software Engineering (Requirement Testing) — ATVET UMPSA</li>
-              <li class="flex gap-2.5 text-slate-600 dark:text-slate-400"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>Cisco Networking Academy (Data Communication &amp; Networking)</li>
-              <li class="flex gap-2.5 text-slate-600 dark:text-slate-400"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>EF SET C2 Proficient (83/100) &amp; MUET Band 4.5</li>
-            </ul>
-          </div>
+          <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice"></span>ASEAN Foundation AI Career Readiness Certified</li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice"></span>Competency-Based Software Engineering (Requirement Testing) — ATVET UMPSA</li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice"></span>Cisco Networking Academy (Data Communication &amp; Networking)</li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice"></span>EF SET C2 Proficient (83/100) &amp; MUET Band 4.5</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -298,118 +237,130 @@
     <!-- =====================================================================
          CONTACT
          ===================================================================== -->
-    <section id="contact" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-sky-500 p-8 sm:p-12 text-white shadow-2xl shadow-indigo-500/20">
-        <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
-        <div class="relative grid lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-100 mb-3">Industrial Training 2027</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Let's work together.</h2>
-            <p class="text-indigo-50/90 leading-relaxed">
-              I'm looking for a <strong class="font-semibold text-white">6-month internship starting 22 February 2027</strong> in Software Engineering, Full-Stack Web Development, Data Analytics or AI Engineering.
-            </p>
-          </div>
+    <section id="contact" class="max-w-5xl mx-auto px-5 pt-16 pb-32 sm:py-24 scroll-mt-16">
+      <div class="reveal spot rounded-3xl bg-panel border border-line p-7 sm:p-12 text-center overflow-hidden">
+        <p class="text-sm font-medium text-ice mb-3">Contact</p>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Let's work together.</h2>
+        <p class="mt-4 text-mute max-w-xl mx-auto leading-relaxed">
+          Looking for a <span class="text-white font-medium">6-month internship from 22 February 2027</span> in Software Engineering, Full-Stack Web Development, Data Analytics or AI Engineering.
+        </p>
 
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4">
-              <div class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider text-indigo-100">Email</span>
-                <!-- Email is assembled by JavaScript so spam bots can't scrape it from the HTML -->
-                <a id="email-link" href="#contact" class="font-semibold break-all hover:underline">qhuzaireyruslan40 [at] gmail [dot] com</a>
-              </div>
-              <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-indigo-700 text-xs font-semibold hover:bg-indigo-50 transition-colors">
-                <span id="copy-btn-label">Copy</span>
-              </button>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4 hover:bg-white/15 transition-colors">
-                <span class="block text-[11px] uppercase tracking-wider text-indigo-100">GitHub</span>
-                <span class="font-semibold">@Qhuzai4 ↗</span>
-              </a>
-              <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur p-4 hover:bg-white/15 transition-colors">
-                <span class="block text-[11px] uppercase tracking-wider text-indigo-100">LinkedIn</span>
-                <span class="font-semibold">Connect ↗</span>
-              </a>
-            </div>
-          </div>
+        <!-- Email is assembled by JavaScript so spam bots can't scrape it from the HTML -->
+        <div class="mt-8 inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-3xl sm:rounded-full bg-ink border border-line max-w-full">
+          <a id="email-link" href="#contact" class="px-4 py-2 font-medium break-all hover:text-ice transition-colors">qhuzaireyruslan40 [at] gmail [dot] com</a>
+          <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-ice text-ink text-sm font-semibold hover:bg-white transition-colors">
+            <svg id="copy-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            <span id="copy-btn-label">Copy email</span>
+          </button>
+        </div>
+
+        <div class="mt-6 flex justify-center gap-6 text-sm text-mute">
+          <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" class="hover:text-ice transition-colors">LinkedIn ↗</a>
+          <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="hover:text-ice transition-colors">GitHub ↗</a>
+          <a href="Mohd_Nur_Qhuzairey_Bin_Ruslan_Resume.pdf" download class="hover:text-ice transition-colors">Resume ↓</a>
         </div>
       </div>
+
+      <p class="mt-10 text-center text-xs text-mute/70">&copy; 2026 Mohd Nur Qhuzairey bin Ruslan</p>
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
-      <p>&copy; 2026 Mohd Nur Qhuzairey bin Ruslan</p>
-      <div class="flex items-center gap-5">
-        <a href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/mohdnurqhuzaireyruslan" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">LinkedIn</a>
-        <a href="#top" class="hover:text-slate-900 dark:hover:text-white transition-colors">Back to top ↑</a>
-      </div>
+  <!-- =====================================================================
+       MOBILE TAB BAR
+       ===================================================================== -->
+  <nav aria-label="Primary (mobile)" class="md:hidden fixed bottom-0 inset-x-0 z-40 px-4 pb-[max(12px,env(safe-area-inset-bottom))]">
+    <div class="mx-auto max-w-sm grid grid-cols-4 p-1.5 rounded-3xl bg-panel/90 border border-line backdrop-blur-lg shadow-2xl shadow-black/40">
+      <a href="#home" data-nav="home" class="tab-link flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium text-mute transition-colors">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        Home
+      </a>
+      <a href="#projects" data-nav="projects" class="tab-link flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium text-mute transition-colors">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Projects
+      </a>
+      <a href="#skills" data-nav="skills" class="tab-link flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium text-mute transition-colors">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        Skills
+      </a>
+      <a href="#contact" data-nav="contact" class="tab-link flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium text-mute transition-colors">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Contact
+      </a>
     </div>
-  </footer>
+  </nav>
+
+  <!-- Back to top (desktop) -->
+  <a id="to-top" href="#home" aria-label="Back to top" class="hidden md:grid fixed bottom-6 right-6 z-40 place-items-center h-11 w-11 rounded-full bg-panel border border-line text-mute hover:text-ice hover:border-ice/60 opacity-0 pointer-events-none transition-all">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
 
   <!-- =====================================================================
        CASE STUDY MODAL
        ===================================================================== -->
-  <div id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 overflow-y-auto">
-    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
-    <div class="flex min-h-full items-end sm:items-center justify-center p-0 sm:p-6">
-      <div id="modal-panel" class="card-in relative w-full max-w-3xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/10 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 z-10">
-        <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-white/10">
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 overflow-y-auto">
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative flex min-h-full items-end sm:items-center justify-center sm:p-6">
+      <div class="pop relative w-full max-w-3xl rounded-t-3xl sm:rounded-3xl bg-panel border border-line shadow-2xl">
+        <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 pb-4 rounded-t-3xl bg-panel/95 backdrop-blur">
           <div>
-            <div id="modal-status-wrapper" class="mb-2"></div>
+            <p id="modal-status" class="text-xs font-medium text-ice mb-1"></p>
             <h3 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug"></h3>
           </div>
-          <button id="modal-close-btn" type="button" aria-label="Close" class="grid place-items-center h-9 w-9 shrink-0 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <button id="modal-close" type="button" aria-label="Close" class="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-line hover:bg-ice hover:text-ink transition-colors">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
 
-        <!-- Screenshot gallery (hidden when a project has no images) -->
-        <div id="modal-gallery" class="hidden pt-6">
-          <div class="relative group/gal rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5">
-            <a id="gallery-open" href="#" target="_blank" rel="noopener" title="Open full size">
-              <img id="gallery-main" src="" alt="" class="w-full aspect-[16/9] object-cover object-top" />
+        <div class="px-6 sm:px-8 pb-8">
+          <!-- Gallery -->
+          <div id="gallery" class="hidden">
+            <div class="relative group rounded-2xl overflow-hidden border border-line bg-ink">
+              <button id="gallery-zoom" type="button" class="block w-full cursor-zoom-in" aria-label="View screenshot full screen">
+                <img id="gallery-main" src="" alt="" class="w-full aspect-[16/9] object-cover object-top" />
+              </button>
+              <button id="gallery-prev" type="button" aria-label="Previous screenshot" class="gal-arrow absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-ink/80 border border-line backdrop-blur text-white hover:bg-ice hover:text-ink sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="gallery-next" type="button" aria-label="Next screenshot" class="gal-arrow absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-ink/80 border border-line backdrop-blur text-white hover:bg-ice hover:text-ink sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="mt-3 flex items-start justify-between gap-4">
+              <p id="gallery-caption" class="text-sm text-mute"></p>
+              <p id="gallery-counter" class="shrink-0 text-xs font-medium text-mute"></p>
+            </div>
+            <div id="gallery-dots" class="mt-3 flex gap-1.5"></div>
+          </div>
+
+          <!-- Case study (tabs keep it short and scannable) -->
+          <div class="mt-7">
+            <div role="tablist" aria-label="Case study sections" class="grid grid-cols-4 gap-1 p-1 rounded-full bg-ink border border-line" id="cs-tabs"></div>
+            <p id="cs-body" class="mt-5 text-[15px] leading-relaxed text-white/90 min-h-[5.5rem]"></p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+            <a id="modal-repo" href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ice text-ink text-sm font-semibold hover:bg-white transition-colors">
+              View on GitHub ↗
             </a>
-            <button id="gallery-prev" type="button" aria-label="Previous screenshot" class="absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-white/90 dark:bg-ink-900/90 shadow-lg opacity-90 sm:opacity-0 group-hover/gal:opacity-100 focus:opacity-100 transition-opacity">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button id="gallery-next" type="button" aria-label="Next screenshot" class="absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-white/90 dark:bg-ink-900/90 shadow-lg opacity-90 sm:opacity-0 group-hover/gal:opacity-100 focus:opacity-100 transition-opacity">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-            <span id="gallery-counter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium"></span>
           </div>
-          <p id="gallery-caption" class="mt-2 text-xs text-slate-500 dark:text-slate-400"></p>
-          <div id="gallery-thumbs" class="mt-3 flex gap-2 overflow-x-auto pb-1"></div>
-        </div>
-
-        <div class="py-6 grid sm:grid-cols-2 gap-5 text-sm">
-          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1.5">Problem</h4>
-            <p id="modal-problem" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Architecture</h4>
-            <p id="modal-architecture" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">Outcomes</h4>
-            <p id="modal-outcomes" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] p-4">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">Verification &amp; Testing</h4>
-            <p id="modal-testing" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-slate-200 dark:border-white/10">
-          <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
-          <a id="modal-repo-link" href="https://github.com/Qhuzai4" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
-            View on GitHub ↗
-          </a>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Full-screen screenshot viewer -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full rounded-xl object-contain" />
+    <button id="lightbox-close" type="button" aria-label="Close viewer" class="absolute top-4 right-4 grid place-items-center h-11 w-11 rounded-full bg-line hover:bg-ice hover:text-ink transition-colors">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Previous screenshot" class="gal-arrow absolute left-4 top-1/2 -translate-y-1/2 grid place-items-center h-11 w-11 rounded-full bg-line hover:bg-ice hover:text-ink transition-colors">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button id="lightbox-next" type="button" aria-label="Next screenshot" class="gal-arrow absolute right-4 top-1/2 -translate-y-1/2 grid place-items-center h-11 w-11 rounded-full bg-line hover:bg-ice hover:text-ink transition-colors">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
   </div>
 
   <!-- =====================================================================
@@ -419,33 +370,24 @@
     (function () {
       'use strict';
 
-      function store(key, val) {
-        try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; }
+      var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
       }
 
       /* ---------------------------------------------------------------
-         Small style helpers (Tailwind CDN picks these up)
+         Project data
          --------------------------------------------------------------- */
-      document.querySelectorAll('.skill-chip').forEach(function (el) {
-        el.className = 'px-3 py-1.5 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:-translate-y-0.5 transition-all cursor-default';
-      });
-
-      /* ---------------------------------------------------------------
-         Project data (single source for cards + case study modal)
-         --------------------------------------------------------------- */
-      var STATUS = {
-        Deployed:     { pill: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30', dot: 'bg-emerald-500', bar: 'from-emerald-400 to-teal-500' },
-        'ML Pipeline':{ pill: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30', dot: 'bg-sky-500', bar: 'from-sky-400 to-indigo-500' },
-        Documented:   { pill: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:border-violet-500/30', dot: 'bg-violet-500', bar: 'from-violet-400 to-fuchsia-500' }
-      };
-
       var PROJECTS = [
         {
-          id: 'espbt',
           category: 'Web & Systems',
           title: 'E-SPBT Management System',
           status: 'Deployed',
-          summary: 'Web-based textbook distribution and inventory system for SMK Indera Shahbandar, automating loan tracking with QR code scanning and analytics dashboards.',
+          summary: 'Textbook distribution and inventory system for SMK Indera Shahbandar, with QR code scanning and analytics dashboards.',
           repo: 'https://github.com/Qhuzai4',
           problem: 'Manual paper-based SPBT textbook tracking at SMK Indera Shahbandar caused delays and inventory discrepancies during annual loan and return cycles.',
           architecture: 'MVC architecture in Laravel with a normalized MySQL schema, Bootstrap UI, role-based access for teachers and prefects, and QR scan workflows alongside descriptive analytics dashboards.',
@@ -461,11 +403,10 @@
           ]
         },
         {
-          id: 'health-ml',
           category: 'Data & ML',
           title: 'Student Health Monitoring & Early Detection',
           status: 'ML Pipeline',
-          summary: 'End-to-end ML web app predicting student health and stress risk from lifestyle indicators, comparing Logistic Regression and Random Forest with real-time Streamlit inference.',
+          summary: 'ML web app predicting student health and stress risk from lifestyle indicators, with real-time Streamlit inference.',
           repo: 'https://github.com/Qhuzai4/smart-campus-health',
           problem: 'Delayed identification of student burnout and health risks from daily lifestyle patterns limited early institutional support.',
           architecture: 'Pandas data cleaning and EDA, NumPy feature transformations, and train-test validation comparing Logistic Regression and Random Forest prioritising Recall, deployed on Streamlit Community Cloud.',
@@ -477,11 +418,10 @@
           ]
         },
         {
-          id: 'fkpps',
           category: 'Web & Systems',
           title: 'FK Postgraduate Presentation System',
           status: 'Documented',
-          summary: 'Academic evaluation module with automated email notification event listeners (Module 4: Manage Evaluations & Reporting), backed by formal SDD and RTM documentation.',
+          summary: 'Evaluation module with automated email notifications for postgraduate presentations, backed by formal SDD and RTM documentation.',
           repo: 'https://github.com/Qhuzai4/FKPPS',
           problem: 'Manual follow-ups during postgraduate proposal defense evaluations caused communication bottlenecks between candidates, supervisors and examiners.',
           architecture: 'Event-driven email notification listeners in Laravel integrated into Module 4 (Manage Evaluations and Reporting) workflows, mapped via a bidirectional Requirement Traceability Matrix (RTM).',
@@ -498,76 +438,62 @@
         }
       ];
 
-      function el(tag, cls, text) {
-        var n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text != null) n.textContent = text;
-        return n;
+      var CS_SECTIONS = [
+        { key: 'problem', label: 'Problem' },
+        { key: 'architecture', label: 'Build' },
+        { key: 'outcomes', label: 'Outcome' },
+        { key: 'testing', label: 'Testing' }
+      ];
+
+      function chip(text) {
+        return el('span', 'px-3 py-1 rounded-full bg-line/70 text-xs font-medium text-white/85', text);
       }
 
-      function statusPill(status) {
-        var s = STATUS[status];
-        var pill = el('span', 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ' + s.pill);
-        var dot = el('span', 'h-1.5 w-1.5 rounded-full ' + s.dot);
-        dot.setAttribute('aria-hidden', 'true');
-        pill.appendChild(dot);
-        pill.appendChild(el('span', '', status));
-        return pill;
-      }
+      /* Skill chips */
+      document.querySelectorAll('[data-chips]').forEach(function (box) {
+        box.getAttribute('data-chips').split('|').forEach(function (t) {
+          var c = el('span', 'px-3.5 py-1.5 rounded-full border border-line bg-ink text-sm text-white/90 hover:border-ice hover:text-ice transition-colors cursor-default');
+          c.innerHTML = t;
+          box.appendChild(c);
+        });
+      });
 
-      function stackTag(name) {
-        return el('span', 'px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-xs font-medium text-slate-600 dark:text-slate-300', name);
-      }
-
-      /* Render project cards */
-      var grid = document.getElementById('projects-grid');
-      PROJECTS.forEach(function (p) {
-        var card = el('article', 'project-card reveal group relative flex flex-col h-full rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 overflow-hidden cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-200 dark:hover:border-indigo-500/40 transition-all duration-300');
+      /* ---------------------------------------------------------------
+         Project cards
+         --------------------------------------------------------------- */
+      var grid = $('projects-grid');
+      PROJECTS.forEach(function (p, idx) {
+        var card = el('article', 'project-card reveal spot group flex flex-col rounded-3xl bg-panel border border-line overflow-hidden cursor-pointer hover:border-ice/50 transition-colors');
         card.dataset.category = p.category;
         card.tabIndex = 0;
-        card.setAttribute('aria-label', 'Open case study: ' + p.title);
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Open ' + p.title);
+        if (idx === 0) card.classList.add('md:col-span-2');
 
-        card.appendChild(el('div', 'h-1.5 w-full bg-gradient-to-r ' + STATUS[p.status].bar));
-
-        if (p.images && p.images.length) {
-          var cover = el('div', 'relative overflow-hidden border-b border-slate-100 dark:border-white/10 bg-slate-100 dark:bg-white/5');
-          var img = el('img', 'w-full aspect-[16/9] object-cover object-top group-hover:scale-[1.03] transition-transform duration-500');
-          img.src = p.images[0].src;
-          img.alt = p.title + ' screenshot';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          cover.appendChild(img);
-          var badge = el('span', 'absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium backdrop-blur');
-          badge.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>';
-          badge.appendChild(document.createTextNode(p.images.length + (p.images.length === 1 ? ' screenshot' : ' screenshots')));
-          cover.appendChild(badge);
-          card.appendChild(cover);
-        } else {
-          var ph = el('div', 'aspect-[16/9] grid place-items-center border-b border-slate-100 dark:border-white/10 bg-gradient-to-br from-sky-50 to-indigo-50 dark:from-sky-500/10 dark:to-indigo-500/10');
-          ph.innerHTML = '<div class="text-center text-sky-600 dark:text-sky-300"><svg class="mx-auto h-10 w-10 mb-2 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="text-xs font-medium">Screenshots coming soon</span></div>';
-          card.appendChild(ph);
+        var shot = el('div', 'relative m-2 mb-0 rounded-2xl overflow-hidden bg-ink');
+        var img = el('img', 'w-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500 ' + (idx === 0 ? 'aspect-[16/10] md:aspect-[21/9]' : 'aspect-[16/10]'));
+        img.src = p.images[0].src; img.alt = p.title + ' screenshot'; img.loading = 'lazy'; img.decoding = 'async';
+        shot.appendChild(img);
+        shot.appendChild(el('span', 'absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/85 backdrop-blur text-[11px] font-medium text-ice', p.status));
+        if (p.images.length > 1) {
+          shot.appendChild(el('span', 'absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ink/85 backdrop-blur text-[11px] font-medium text-white/85', p.images.length + ' screenshots'));
         }
+        card.appendChild(shot);
 
-        var body = el('div', 'flex flex-col flex-1 p-6');
-        var head = el('div', 'flex items-start justify-between gap-3 mb-3');
-        head.appendChild(el('h3', 'text-lg font-semibold leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors', p.title));
-        head.appendChild(statusPill(p.status));
-        body.appendChild(head);
-        body.appendChild(el('p', 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5', p.summary));
+        var body = el('div', 'flex flex-col flex-1 p-5 sm:p-6');
+        var row = el('div', 'flex items-start justify-between gap-4');
+        var txt = el('div');
+        txt.appendChild(el('h3', 'text-lg sm:text-xl font-semibold leading-snug', p.title));
+        txt.appendChild(el('p', 'mt-2 text-sm text-mute leading-relaxed', p.summary));
+        row.appendChild(txt);
+        var go = el('span', 'grid place-items-center h-10 w-10 shrink-0 rounded-full border border-line text-mute group-hover:bg-ice group-hover:text-ink group-hover:border-ice transition-colors');
+        go.innerHTML = '<svg class="h-4 w-4 -rotate-45 group-hover:rotate-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        row.appendChild(go);
+        body.appendChild(row);
 
-        var tags = el('div', 'flex flex-wrap gap-1.5 mb-6');
-        p.stack.forEach(function (t) { tags.appendChild(stackTag(t)); });
+        var tags = el('div', 'mt-5 flex flex-wrap gap-1.5');
+        p.stack.forEach(function (t) { tags.appendChild(chip(t)); });
         body.appendChild(tags);
-
-        var foot = el('div', 'mt-auto pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between');
-        var cta = el('span', 'inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400');
-        cta.innerHTML = 'Read case study <svg class="h-4 w-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-        var repo = el('a', 'text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors', 'GitHub ↗');
-        repo.href = p.repo; repo.target = '_blank'; repo.rel = 'noopener noreferrer';
-        repo.addEventListener('click', function (e) { e.stopPropagation(); });
-        foot.appendChild(cta);
-        foot.appendChild(repo);
-        body.appendChild(foot);
         card.appendChild(body);
 
         card.addEventListener('click', function () { openModal(p); });
@@ -577,233 +503,241 @@
         grid.appendChild(card);
       });
 
-      /* ---------------------------------------------------------------
-         Project filter (segmented control)
-         --------------------------------------------------------------- */
-      var filterButtons = document.querySelectorAll('.filter-btn');
-      var ACTIVE = ['bg-white', 'dark:bg-white/10', 'shadow-sm', 'text-slate-900', 'dark:text-white'];
-      var IDLE = ['text-slate-500', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white'];
-
+      /* Filter */
+      var filterBtns = document.querySelectorAll('.filter-btn');
       function setFilter(btn) {
-        var selected = btn.dataset.filter;
-        filterButtons.forEach(function (b) {
+        var f = btn.dataset.filter;
+        filterBtns.forEach(function (b) {
           var on = b === btn;
           b.setAttribute('aria-selected', String(on));
-          ACTIVE.forEach(function (c) { b.classList.toggle(c, on); });
-          IDLE.forEach(function (c) { b.classList.toggle(c, !on); });
+          b.classList.toggle('bg-ice', on); b.classList.toggle('text-ink', on);
+          b.classList.toggle('text-mute', !on); b.classList.toggle('hover:text-white', !on);
         });
-        document.querySelectorAll('.project-card').forEach(function (card) {
-          var show = selected === 'All' || card.dataset.category === selected;
-          card.classList.toggle('hidden', !show);
-          if (show) { card.classList.remove('card-in'); void card.offsetWidth; card.classList.add('card-in'); }
+        var visible = 0;
+        document.querySelectorAll('.project-card').forEach(function (c) {
+          var show = f === 'All' || c.dataset.category === f;
+          c.classList.toggle('hidden', !show);
+          // First visible card spans the full row only when showing everything
+          c.classList.toggle('md:col-span-2', show && f === 'All' && visible === 0);
+          if (show) { visible++; c.classList.add('in'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
         });
       }
-      filterButtons.forEach(function (b) { b.addEventListener('click', function () { setFilter(b); }); });
-      setFilter(filterButtons[0]);
+      filterBtns.forEach(function (b) { b.addEventListener('click', function () { setFilter(b); }); });
+      setFilter(filterBtns[0]);
 
       /* ---------------------------------------------------------------
-         Case study modal
+         Modal + gallery + case study tabs
          --------------------------------------------------------------- */
-      var modal = document.getElementById('case-study-modal');
-      var lastFocused = null;
-
-      function openModal(p) {
-        lastFocused = document.activeElement;
-        var wrap = document.getElementById('modal-status-wrapper');
-        wrap.innerHTML = '';
-        wrap.appendChild(statusPill(p.status));
-        document.getElementById('modal-title').textContent = p.title;
-        document.getElementById('modal-problem').textContent = p.problem;
-        document.getElementById('modal-architecture').textContent = p.architecture;
-        document.getElementById('modal-outcomes').textContent = p.outcomes;
-        document.getElementById('modal-testing').textContent = p.testing;
-        document.getElementById('modal-repo-link').href = p.repo;
-        setupGallery(p);
-        var stack = document.getElementById('modal-stack');
-        stack.innerHTML = '';
-        p.stack.forEach(function (t) { stack.appendChild(stackTag(t)); });
-
-        modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-        document.getElementById('modal-close-btn').focus();
-      }
-
-      /* Screenshot gallery inside the modal */
-      var gallery = document.getElementById('modal-gallery');
-      var galMain = document.getElementById('gallery-main');
-      var galOpen = document.getElementById('gallery-open');
-      var galThumbs = document.getElementById('gallery-thumbs');
-      var galCaption = document.getElementById('gallery-caption');
-      var galCounter = document.getElementById('gallery-counter');
-      var galImages = [];
-      var galIndex = 0;
+      var modal = $('modal'), lightbox = $('lightbox');
+      var current = null, gIndex = 0, lastFocus = null;
 
       function showImage(i) {
-        if (!galImages.length) return;
-        galIndex = (i + galImages.length) % galImages.length;
-        var im = galImages[galIndex];
-        galMain.src = im.src;
-        galMain.alt = im.caption;
-        galOpen.href = im.src;
-        galCaption.textContent = im.caption;
-        galCounter.textContent = (galIndex + 1) + ' / ' + galImages.length;
-        Array.prototype.forEach.call(galThumbs.children, function (t, j) {
-          var on = j === galIndex;
-          t.classList.toggle('ring-2', on);
-          t.classList.toggle('ring-indigo-500', on);
-          t.classList.toggle('opacity-60', !on);
-          t.setAttribute('aria-current', on ? 'true' : 'false');
+        var imgs = current.images;
+        gIndex = (i + imgs.length) % imgs.length;
+        var im = imgs[gIndex];
+        $('gallery-main').src = im.src;
+        $('gallery-main').alt = im.caption;
+        $('gallery-caption').textContent = im.caption;
+        $('gallery-counter').textContent = imgs.length > 1 ? (gIndex + 1) + ' / ' + imgs.length : '';
+        $('lightbox-img').src = im.src;
+        $('lightbox-img').alt = im.caption;
+        Array.prototype.forEach.call($('gallery-dots').children, function (d, j) {
+          var on = j === gIndex;
+          d.className = 'h-1.5 rounded-full transition-all ' + (on ? 'w-6 bg-ice' : 'w-1.5 bg-line hover:bg-mute');
+          d.setAttribute('aria-current', on ? 'true' : 'false');
         });
       }
 
-      function setupGallery(p) {
-        galImages = p.images || [];
-        galThumbs.innerHTML = '';
-        gallery.classList.toggle('hidden', !galImages.length);
-        if (!galImages.length) return;
-        galImages.forEach(function (im, j) {
-          var b = el('button', 'shrink-0 w-24 sm:w-28 rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 hover:opacity-100 transition-opacity');
-          b.type = 'button';
-          b.setAttribute('aria-label', 'Show screenshot ' + (j + 1));
-          var t = el('img', 'w-full aspect-[16/9] object-cover object-top');
-          t.src = im.src; t.alt = ''; t.loading = 'lazy';
-          b.appendChild(t);
-          b.addEventListener('click', function () { showImage(j); });
-          galThumbs.appendChild(b);
+      function setTab(key) {
+        Array.prototype.forEach.call($('cs-tabs').children, function (b) {
+          var on = b.dataset.key === key;
+          b.setAttribute('aria-selected', String(on));
+          b.className = 'px-1 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ' + (on ? 'bg-ice text-ink' : 'text-mute hover:text-white');
         });
-        var multi = galImages.length > 1;
-        document.getElementById('gallery-prev').classList.toggle('hidden', !multi);
-        document.getElementById('gallery-next').classList.toggle('hidden', !multi);
-        galThumbs.classList.toggle('hidden', !multi);
+        var body = $('cs-body');
+        body.textContent = current[key];
+        body.classList.remove('pop'); void body.offsetWidth; body.classList.add('pop');
+      }
+
+      function openModal(p) {
+        current = p; lastFocus = document.activeElement;
+        $('modal-status').textContent = p.status + ' · ' + p.category;
+        $('modal-title').textContent = p.title;
+        $('modal-repo').href = p.repo;
+
+        var stack = $('modal-stack'); stack.innerHTML = '';
+        p.stack.forEach(function (t) { stack.appendChild(chip(t)); });
+
+        var multi = p.images.length > 1;
+        $('gallery').classList.toggle('hidden', !p.images.length);
+        document.querySelectorAll('.gal-arrow').forEach(function (a) { a.classList.toggle('hidden', !multi); });
+        var dots = $('gallery-dots'); dots.innerHTML = '';
+        if (multi) {
+          p.images.forEach(function (_, j) {
+            var d = el('button'); d.type = 'button';
+            d.setAttribute('aria-label', 'Show screenshot ' + (j + 1));
+            d.addEventListener('click', function () { showImage(j); });
+            dots.appendChild(d);
+          });
+        }
         showImage(0);
+
+        var tabs = $('cs-tabs'); tabs.innerHTML = '';
+        CS_SECTIONS.forEach(function (s) {
+          var b = el('button', '', s.label); b.type = 'button';
+          b.setAttribute('role', 'tab'); b.dataset.key = s.key;
+          b.addEventListener('click', function () { setTab(s.key); });
+          tabs.appendChild(b);
+        });
+        setTab('problem');
+
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        $('modal-close').focus();
       }
-
-      document.getElementById('gallery-prev').addEventListener('click', function () { showImage(galIndex - 1); });
-      document.getElementById('gallery-next').addEventListener('click', function () { showImage(galIndex + 1); });
-
-      // Swipe on touch screens
-      var touchX = null;
-      galMain.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-      galMain.addEventListener('touchend', function (e) {
-        if (touchX === null) return;
-        var dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 40) showImage(galIndex + (dx < 0 ? 1 : -1));
-        touchX = null;
-      });
 
       function closeModal() {
         modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-        if (lastFocused && lastFocused.focus) lastFocused.focus();
+        document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
       }
+      function openLightbox() { lightbox.classList.remove('hidden'); $('lightbox-close').focus(); }
+      function closeLightbox() { lightbox.classList.add('hidden'); $('gallery-zoom').focus(); }
 
-      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-      document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+      $('modal-close').addEventListener('click', closeModal);
+      $('modal-backdrop').addEventListener('click', closeModal);
+      $('gallery-prev').addEventListener('click', function () { showImage(gIndex - 1); });
+      $('gallery-next').addEventListener('click', function () { showImage(gIndex + 1); });
+      $('gallery-zoom').addEventListener('click', openLightbox);
+      $('lightbox-close').addEventListener('click', closeLightbox);
+      $('lightbox-prev').addEventListener('click', function () { showImage(gIndex - 1); });
+      $('lightbox-next').addEventListener('click', function () { showImage(gIndex + 1); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
 
-      /* ---------------------------------------------------------------
-         Mobile menu
-         --------------------------------------------------------------- */
-      var menuBtn = document.getElementById('mobile-menu-btn');
-      var menu = document.getElementById('mobile-menu');
-      function setMenu(open) {
-        menu.classList.toggle('hidden', !open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-        document.getElementById('menu-icon-open').classList.toggle('hidden', open);
-        document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
-      }
-      menuBtn.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
-      document.querySelectorAll('.mobile-nav-link').forEach(function (l) { l.addEventListener('click', function () { setMenu(false); }); });
+      // Swipe between screenshots
+      [$('gallery-main'), $('lightbox-img')].forEach(function (node) {
+        var x0 = null;
+        node.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        node.addEventListener('touchend', function (e) {
+          if (x0 === null || !current || current.images.length < 2) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) showImage(gIndex + (dx < 0 ? 1 : -1));
+          x0 = null;
+        });
+      });
 
-      /* ---------------------------------------------------------------
-         Theme toggle
-         --------------------------------------------------------------- */
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var dark = document.documentElement.classList.toggle('dark');
-        store('qz-theme', dark ? 'dark' : 'light');
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowRight') showImage(gIndex + 1);
+          else if (e.key === 'ArrowLeft') showImage(gIndex - 1);
+          return;
+        }
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowRight' && current.images.length > 1) showImage(gIndex + 1);
+        else if (e.key === 'ArrowLeft' && current.images.length > 1) showImage(gIndex - 1);
       });
 
       /* ---------------------------------------------------------------
-         Header shadow, progress bar, active nav link
+         Email (assembled here so scrapers can't read it) + copy
          --------------------------------------------------------------- */
-      var header = document.getElementById('site-header');
-      var progress = document.getElementById('scroll-progress');
-      var HEADER_ON = ['bg-white/80', 'dark:bg-ink-950/80', 'backdrop-blur-lg', 'border-slate-200/80', 'dark:border-white/10'];
+      var EMAIL = ['qhuzaireyruslan40', 'gmail.com'].join(String.fromCharCode(64));
+      var emailLink = $('email-link');
+      emailLink.textContent = EMAIL;
+      emailLink.href = 'mai' + 'lto:' + EMAIL;
 
+      var copyTimer;
+      $('copy-email-btn').addEventListener('click', function () {
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = EMAIL; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(EMAIL).catch(fallback);
+        else fallback();
+        $('copy-btn-label').textContent = 'Copied!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { $('copy-btn-label').textContent = 'Copy email'; }, 1800);
+      });
+
+      /* ---------------------------------------------------------------
+         Scroll: top bar background, active nav, back-to-top
+         --------------------------------------------------------------- */
+      var topbar = $('topbar'), toTop = $('to-top');
       function onScroll() {
         var y = window.scrollY;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-        HEADER_ON.forEach(function (c) { header.classList.toggle(c, y > 8); });
-        header.classList.toggle('border-transparent', y <= 8);
+        ['bg-ink/80', 'backdrop-blur-lg', 'border-b', 'border-line'].forEach(function (c) { topbar.classList.toggle(c, y > 10); });
+        var show = y > 600;
+        toTop.classList.toggle('opacity-0', !show);
+        toTop.classList.toggle('pointer-events-none', !show);
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      var navLinks = document.querySelectorAll('.nav-link');
-      var NAV_ON = ['bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900'];
+      function setActive(id) {
+        document.querySelectorAll('.nav-link').forEach(function (l) {
+          var on = l.dataset.nav === id;
+          l.classList.toggle('bg-ice', on); l.classList.toggle('text-ink', on); l.classList.toggle('text-mute', !on);
+          l.classList.toggle('hover:text-white', !on);
+        });
+        document.querySelectorAll('.tab-link').forEach(function (l) {
+          var on = l.dataset.nav === id;
+          l.classList.toggle('bg-ice', on); l.classList.toggle('text-ink', on); l.classList.toggle('text-mute', !on);
+        });
+      }
+
+      /* Cursor spotlight */
+      document.addEventListener('pointermove', function (e) {
+        var c = e.target.closest && e.target.closest('.spot');
+        if (!c) return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+
+      /* Count-up numbers + CGPA ring */
+      function countUp(node) {
+        var target = parseFloat(node.dataset.count), dec = parseInt(node.dataset.decimals || '0', 10);
+        if (REDUCED) { node.textContent = target.toFixed(dec); return; }
+        var t0 = null;
+        function step(t) {
+          if (!t0) t0 = t;
+          var k = Math.min((t - t0) / 1200, 1), eased = 1 - Math.pow(1 - k, 3);
+          node.textContent = (target * eased).toFixed(dec);
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      function fillRing() {
+        var ring = $('cgpa-ring');
+        ring.style.strokeDashoffset = String(169.6 * (1 - 3.56 / 4));
+      }
+
       if ('IntersectionObserver' in window) {
         var sectionObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach(function (l) {
-              var on = l.dataset.nav === entry.target.id;
-              NAV_ON.forEach(function (c) { l.classList.toggle(c, on); });
-              l.classList.toggle('text-slate-600', !on);
-              l.classList.toggle('dark:text-slate-300', !on);
-            });
-          });
+          entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        ['projects', 'skills-credentials', 'contact'].forEach(function (id) { sectionObs.observe(document.getElementById(id)); });
+        ['home', 'projects', 'skills', 'contact'].forEach(function (id) { sectionObs.observe($(id)); });
 
-        /* Reveal-on-scroll */
         var revealObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObs.unobserve(entry.target); }
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            en.target.querySelectorAll('[data-count]').forEach(countUp);
+            if (en.target.contains($('cgpa-ring'))) fillRing();
+            revealObs.unobserve(en.target);
           });
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(function (n) { revealObs.observe(n); });
       } else {
-        document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('is-visible'); });
+        document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('in'); });
+        fillRing();
       }
-
-      /* ---------------------------------------------------------------
-         Copy email
-         --------------------------------------------------------------- */
-      var EMAIL = ['qhuzaireyruslan40', 'gmail.com'].join(String.fromCharCode(64));
-      var emailLink = document.getElementById('email-link');
-      emailLink.textContent = EMAIL;
-      emailLink.href = 'mai' + 'lto:' + EMAIL;
-      var copyBtn = document.getElementById('copy-email-btn');
-      var copyLabel = document.getElementById('copy-btn-label');
-      var copyTimer = null;
-
-      function fallbackCopy(text) {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-
-      copyBtn.addEventListener('click', function () {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(EMAIL).catch(function () { fallbackCopy(EMAIL); });
-        } else {
-          fallbackCopy(EMAIL);
-        }
-        copyLabel.textContent = 'Copied ✓';
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(function () { copyLabel.textContent = 'Copy'; }, 2000);
-      });
-
-      /* Global Escape for case study modal */
-      document.addEventListener('keydown', function (e) {
-        if (modal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeModal();
-        else if (e.key === 'ArrowRight' && galImages.length > 1) showImage(galIndex + 1);
-        else if (e.key === 'ArrowLeft' && galImages.length > 1) showImage(galIndex - 1);
-      });
+      setActive('home');
     })();
   </script>
 </body>
