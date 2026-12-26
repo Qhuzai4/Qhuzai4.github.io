@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pengawas for 30 seconds</title>
+<meta name="claude:search" content="A 30-second phone game about running a school textbook counter. The player scans book packages, lends the ones that match the student, rejects the wrong ones, and spots damaged or missing books in returns. Bright illustrated counter with a bookshelf, students and QR labels. Arcade sorting game, time-attack mini-game, e-SPBT demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap">
+<style>
+/* Colours and type follow the e-SPBT poster: navy, teal, book-spine gold, warm paper. One daytime room in both themes. */
+:root{color-scheme:light;--navy:#0B2A5B;--teal:#00857D;--gold:#E0A526;--paper:#F6F1E7;--ink:#13233A;--red:#C23B22;--head:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.45 'Inter',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:700 18px/1.2 'Inter',system-ui,sans-serif;border:0;border-radius:14px;min-height:56px;padding:12px 18px;cursor:pointer;touch-action:manipulation;color:#fff;background:var(--navy)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;min-height:560px;max-width:480px;margin:auto;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden}
+#hud{background:var(--navy);color:#fff;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center}
+#time{font:800 26px/1 var(--head);width:2.1em;font-variant-numeric:tabular-nums}
+#track{height:12px;border-radius:6px;background:#29477A;overflow:hidden}
+#fill{height:100%;background:var(--gold);transform-origin:left}
+#fill.low{background:#FF7A5C}
+#score{font:800 22px/1 var(--head)}
+#score small{font:600 14px 'Inter',sans-serif}
+#mute{min-height:44px;width:44px;padding:0;background:#1C3E74;display:grid;place-items:center}
+#room{flex:1;position:relative;min-height:0;background:#DCEBEA}
+#room>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tag{position:absolute;left:16px;right:16px;top:14px;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 0 #0B2A5B22;text-align:center}
+#tag b{display:block;font:800 22px/1.2 var(--head);color:var(--navy)}
+#tag span{font-size:17px}
+#say{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);border-radius:16px;padding:14px 20px;color:#fff;font:800 20px/1.25 var(--head);text-align:center;width:max-content;max-width:86%;box-shadow:0 6px 0 #0003}
+#say.good{background:var(--teal)}#say.bad{background:var(--red)}
+.in{animation:in .28s ease-out}
+@keyframes in{from{transform:translateX(120px);opacity:0}}
+#desk{background:#B97A45;border-top:10px solid #D59A63;padding:14px 16px max(18px,env(safe-area-inset-bottom,0px));min-height:238px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#ask{text-wrap:balance;margin:0;text-align:center;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 1px #0006}
+#pack{display:flex;justify-content:center;align-items:end;gap:8px;height:104px}
+#pack>svg{height:104px;width:auto;max-width:100%}
+.book{flex:1;max-width:76px;height:100px;min-height:0;padding:0;background:none;border-radius:8px}
+.book svg{width:100%;height:100%;display:block}
+#acts{display:flex;gap:12px}
+#acts button{flex:1;box-shadow:0 4px 0 #0004}
+#acts button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+.ok{background:var(--teal)!important}.no{background:var(--red)!important}
+.panel{position:absolute;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;overflow-y:auto}
+.panel .shelf{flex:none;width:100%;height:auto;display:block}
+.panel .txt{flex:1;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+h1{margin:0;font:800 38px/1.05 var(--head);text-wrap:balance}
+.panel p{margin:8px 0 0;font-size:17px;color:#DCE6F5}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.how li{display:flex;gap:14px;align-items:center;font-size:17px}
+.how svg{width:46px;height:46px;flex:none}
+.go{background:var(--gold);color:#13233A;width:100%;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.stats div{background:#1C3E74;border-radius:14px;padding:12px 6px;font-size:15px}
+.stats b{display:block;font:800 34px/1.1 var(--head);color:#6FE0D2}
+.fact{background:var(--teal);border-radius:14px;padding:14px 18px;font-size:17px}
+.fact b{font:800 24px var(--head)}
+a.btn{display:block;text-align:center;border:2px solid #6FE0D2;border-radius:14px;padding:14px;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btns{display:grid;gap:12px}
+.fine{text-wrap:balance;font-size:14px!important;color:#B9C8E0!important;margin:0!important;text-align:center}
+@media(max-height:680px){h1{font-size:31px}.panel .txt{padding-top:14px;gap:12px}.panel p,.how li{font-size:16px}#desk{min-height:214px;gap:8px}#pack,#pack>svg{height:88px}.book{height:86px}}
+</style>
+<main id="app">
+  <div id="hud">
+    <div id="time" aria-label="Seconds left">30</div>
+    <div id="track"><div id="fill"></div></div>
+    <div id="score"><span id="pts">0</span> <small>served</small></div>
+    <button id="mute" aria-label="Turn sound off" aria-pressed="false"></button>
+  </div>
+  <div id="room">
+    <svg id="scene" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="tag"></div>
+    <div id="say" role="status" hidden></div>
+  </div>
+  <div id="desk">
+    <p id="ask"></p>
+    <div id="pack"></div>
+    <div id="acts"></div>
+  </div>
+
+  <section id="start" class="panel">
+    <svg class="shelf" id="s1" viewBox="0 0 400 190" aria-hidden="true"></svg>
+    <div class="txt">
+      <div><h1>Pengawas for 30 seconds</h1><p>You run the school textbook counter. Serve as many students as you can.</p></div>
+      <ul class="how" id="how"></ul>
+      <div class="btns"><button class="go" id="play">Open the counter</button><p class="fine">A mini-game about e-SPBT. All students are made up.</p></div>
+    </div>
+  </section>
+
+  <section id="end" class="panel" hidden>
+    <svg class="shelf" id="s2" viewBox="0 0 400 190" aria-hidden="true"></svg>
+    <div class="txt">
+      <div><h1 id="title"></h1><p id="line"></p></div>
+      <div class="stats"><div><b id="e1"></b>served</div><div><b id="e2"></b>mistakes</div><div><b id="e3"></b>best score</div></div>
+      <div class="fact"><b>82.3% less time</b><br>e-SPBT compared with the paper logbook, in our timing test of six textbook tasks.</div>
+      <div class="btns"><button class="go" id="again">Play again</button><a class="btn" id="demo" target="_blank" rel="noopener" hidden>Watch the real system</a><p class="fine">e-SPBT Management System, SMK Indera Shahbandar</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+/* Paste the demo video link between the quotes to show the "Watch the real system" button. */
+const DEMO = '';
+const ROUND = 30, PENALTY = 3;
+
+const $ = id => document.getElementById(id), pick = a => a[Math.random() * a.length | 0];
+const SPINES = ['#3F6FB5', '#00857D', '#E0A526', '#7A4FA0', '#B4530F', '#5CCFC2', '#1F3F73'];
+const KIDS = [
+  ['Aina', 'tudung', '#E0AC84'], ['Haziq', 'short', '#D29A70'], ['Mei Ling', 'long', '#F0C9A4'], ['Arvind', 'short', '#A8714A'],
+  ['Sofia', 'tudung', '#C98F66'], ['Jun Wei', 'short', '#F0C9A4'], ['Kavitha', 'long', '#A8714A'], ['Danish', 'songkok', '#D29A70'],
+  ['Farah', 'tudung', '#D29A70'], ['Iman', 'songkok', '#C98F66']];
+const STREAMS = ['Sains Tulen', 'Sastera'];
+
+/* ---------- drawing ---------- */
+const books = (x0, x1, y, seed) => { // a row of standing books on a shelf line y
+  let s = '', x = x0, i = seed;
+  while (x < x1 - 12) {
+    const w = 14 + (i * 7) % 13, h = 44 + (i * 11) % 24, c = SPINES[(i * 3) % 7];
+    if (x + w > x1) break;
+    s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x + w - 4}" y="${y - h}" width="4" height="${h}" fill="#0002"/><rect x="${x + 3}" y="${y - h + 8}" width="${w - 9}" height="3" fill="#fff9"/>`;
+    x += w + 1; i++;
+  }
+  return s;
+};
+const qr = (x, y, s) => { // decorative QR-style mark, not scannable
+  const u = s / 7, sq = (a, b, w, c) => `<rect x="${x + a * u}" y="${y + b * u}" width="${w * u}" height="${w * u}" fill="${c}"/>`;
+  let r = `<rect x="${x - u}" y="${y - u}" width="${s + 2 * u}" height="${s + 2 * u}" rx="${u}" fill="#fff"/>`;
+  for (const [a, b] of [[0, 0], [4, 0], [0, 4]]) r += sq(a, b, 3, '#13233A') + sq(a + .7, b + .7, 1.6, '#fff') + sq(a + 1.1, b + 1.1, .8, '#13233A');
+  for (const [a, b] of [[4, 4], [6, 4], [5, 5], [4, 6], [6, 6], [3, 3]]) r += sq(a, b, 1, '#13233A');
+  return r;
+};
+const shelf = () => `<rect width="400" height="190" fill="#123A78"/><rect y="0" width="400" height="8" fill="#8A5A34"/>${books(6, 396, 88, 2)}<rect y="88" width="400" height="12" fill="#8A5A34"/><rect y="100" width="400" height="5" fill="#0003"/>${books(6, 156, 178, 9)}${books(250, 396, 178, 5)}<rect y="178" width="400" height="12" fill="#8A5A34"/><g>${qr(172, 116, 54)}</g><path class="beam" d="M160 143h78" stroke="#FF5C4D" stroke-width="3"/>`;
+const wall = `<rect width="400" height="420" fill="#DCEBEA"/><rect y="0" width="400" height="300" fill="#CFE3E1"/>
+<g><rect x="0" y="86" width="96" height="334" fill="#A66C3E"/>${books(6, 92, 176, 1)}<rect y="176" width="96" height="9" fill="#7C4D2A"/>${books(6, 92, 266, 6)}<rect y="266" width="96" height="9" fill="#7C4D2A"/>${books(6, 92, 356, 3)}<rect y="356" width="96" height="9" fill="#7C4D2A"/></g>
+<g><rect x="304" y="86" width="96" height="334" fill="#A66C3E"/>${books(310, 396, 176, 8)}<rect x="304" y="176" width="96" height="9" fill="#7C4D2A"/>${books(310, 396, 266, 4)}<rect x="304" y="266" width="96" height="9" fill="#7C4D2A"/>${books(310, 396, 356, 11)}<rect x="304" y="356" width="96" height="9" fill="#7C4D2A"/></g>`;
+const kid = ([, hair, skin], mood) => {
+  const dark = '#2B2024', mouth = mood === 'bad' ? 'M186 246q14 -10 28 0' : mood === 'good' ? 'M183 238q17 20 34 0z' : 'M187 241q13 8 26 0';
+  const top = {
+    short: `<path d="M146 200q-6 -66 54 -68q60 2 54 68q-8 -30 -30 -36q-34 10 -60 0q-14 10 -18 36z" fill="${dark}"/>`,
+    long: `<path d="M144 212q-10 -82 56 -82q66 0 56 82q-10 -36 -26 -48q-32 10 -60 0q-18 14 -26 48z" fill="${dark}"/>`,
+    songkok: `<path d="M150 172l6 -44q44 -12 88 0l6 44q-50 -14 -100 0z" fill="#1B1B22"/><path d="M156 128q44 -12 88 0" stroke="#3A3A46" stroke-width="4" fill="none"/>`,
+    tudung: `<path d="M150 214q-4 -58 50 -58q54 0 50 58q-6 48 -50 50q-44 -2 -50 -50z" fill="none" stroke="#fff" stroke-width="16"/>`
+  }[hair];
+  const back = hair === 'tudung' ? `<path d="M132 214q-8 -92 68 -92q76 0 68 92q2 70 32 112q-100 40 -200 0q30 -42 32 -112z" fill="#fff"/><path d="M262 178q8 70 38 148q-30 12 -60 16q30 -60 22 -164z" fill="#DDE5EE"/>`
+    : hair === 'long' ? `<path d="M140 206q-8 -80 60 -80q68 0 60 80l10 96h-140z" fill="${dark}"/>` : '';
+  return `<g class="in"><ellipse cx="200" cy="418" rx="112" ry="14" fill="#0002"/>
+  ${hair === 'long' ? back : ''}
+  <path d="M96 420q2 -112 72 -122h64q70 10 72 122z" fill="#fff"/><path d="M236 298q68 12 68 122h-34q2 -80 -34 -122z" fill="#DDE5EE"/>
+  <rect x="180" y="262" width="40" height="46" rx="16" fill="${skin}"/><path d="M178 300l22 26l22 -26l10 8l-24 34h-16l-24 -34z" fill="#E9EEF5"/><path d="M194 326h12l7 62l-13 14l-13 -14z" fill="#0B2A5B"/>
+  <ellipse cx="200" cy="206" rx="54" ry="62" fill="${skin}"/><path d="M230 156q30 30 20 74q-10 30 -40 38q44 -44 20 -112z" fill="#0001"/>
+  ${hair === 'tudung' ? `<path fill-rule="evenodd" d="M132 214q-8 -92 68 -92q76 0 68 92q2 70 32 112q-100 44 -200 0q30 -42 32 -112zM152 212q2 50 48 52q46 -2 48 -52q0 -54 -48 -54q-48 0 -48 54z" fill="#fff"/><path d="M256 170q12 80 44 156q-30 14 -56 17q28 -76 12 -173z" fill="#DDE5EE"/>` : top}
+  <g fill="#1E1A20"><ellipse cx="180" cy="208" rx="6" ry="8"/><ellipse cx="220" cy="208" rx="6" ry="8"/></g><g fill="#fff"><circle cx="182" cy="205" r="2"/><circle cx="222" cy="205" r="2"/></g>
+  <path d="M170 190q10 -6 19 -1M211 189q10 -5 19 1" stroke="#1E1A20" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="${mouth}" stroke="#7A2E2A" stroke-width="4" fill="${mood === 'good' ? '#fff' : 'none'}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+};
+const stack = p => `<svg viewBox="0 0 330 112" role="img" aria-label="${p ? 'Package label: ' + p : 'A package of books with a QR label'}"><ellipse cx="165" cy="106" rx="150" ry="6" fill="#0003"/>
+${[0, 1, 2, 3].map(i => `<rect x="${18 + (i % 2) * 8}" y="${8 + i * 24}" width="${290 - (i % 2) * 10}" height="23" rx="4" fill="${SPINES[[0, 2, 1, 3][i]]}"/><rect x="${18 + (i % 2) * 8}" y="${25 + i * 24}" width="${290 - (i % 2) * 10}" height="6" fill="#0002"/>`).join('')}
+<rect x="60" y="4" width="8" height="101" fill="#F6F1E7"/><rect x="262" y="4" width="8" height="101" fill="#F6F1E7"/>
+<rect x="82" y="16" width="166" height="78" rx="8" fill="#fff"/>
+${p ? `<text x="165" y="${p.includes('·') ? 49 : 62}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#0B2A5B">${p.split(' · ')[0]}</text>${p.includes('·') ? `<text x="165" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="19" fill="#13233A">${p.split(' · ')[1]}</text>` : ''}` : qr(138, 28, 54)}</svg>`;
+const cover = (c, state) => state === 'gone' ? `<svg viewBox="0 0 70 100"><rect x="4" y="6" width="62" height="88" rx="6" fill="#0002" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/></svg>`
+  : `<svg viewBox="0 0 70 100"><path d="${state === 'torn' ? 'M8 4H40l-5 9l9 5l-5 8l12 4l1 9l14 2V94a4 4 0 0 1-4 4H8z' : 'M8 4H62a4 4 0 0 1 4 4V94a4 4 0 0 1-4 4H8z'}" fill="${c}"/><rect x="4" y="4" width="9" height="94" rx="3" fill="#0003"/><rect x="21" y="${state === 'torn' ? 50 : 22}" width="34" height="7" rx="2" fill="#fffc"/><rect x="21" y="${state === 'torn' ? 62 : 34}" width="24" height="5" rx="2" fill="#fff9"/>${state === 'wet' ? '<path d="M20 58q14 -14 30 -4q18 8 8 24q-12 16 -30 8q-20 -8 -8 -28z" fill="#5A3416" opacity=".85"/><path d="M27 62q9 -8 20 -2q11 7 4 16q-9 9 -20 4q-11 -6 -4 -18z" fill="#7C4D2A"/>' : ''}</svg>`;
+const speaker = on => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>${on ? '<path d="M17 9q2 3 0 6M20 7q3 5 0 10"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
+
+/* ---------- sound ---------- */
+let audio, sound = true;
+const beep = (f, d, f2) => {
+  if (!sound) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(f, t); if (f2) o.frequency.setValueAtTime(f2, t + d / 2);
+    g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + d);
+  } catch { /* no sound on this device */ }
+};
+
+/* ---------- game ---------- */
+let left = 0, last = 0, running = false, busy = false, served = 0, wrong = 0, cur, prevKid, count = 0;
+const label = p => p.form + (p.stream ? ' · ' + p.stream : '');
+const level = () => { const n = 1 + (Math.random() * 5 | 0); return { form: 'Tingkatan ' + n, stream: n > 3 ? pick(STREAMS) : '' }; };
+const act = list => { $('acts').innerHTML = ''; for (const [t, c, f] of list) { const b = document.createElement('button'); b.textContent = t; b.className = c; b.onclick = f; $('acts').append(b); } };
+
+function next() {
+  busy = false; $('say').hidden = true;
+  let k; do k = pick(KIDS); while (k === prevKid); prevKid = k; count++;
+  const lend = count === 1 || (count !== 2 && Math.random() < .6), who = level();
+  cur = { k, lend, who };
+  $('scene').innerHTML = wall + kid(k);
+  $('tag').innerHTML = `<b>${k[0]}</b><span>${label(who)}</span>`;
+  if (lend) {
+    let p = who;
+    if (count > 1 && Math.random() < .5) do p = level(); while (label(p) === label(who));
+    cur.p = p;
+    $('ask').textContent = 'Borrowing. Scan the package first.'; $('pack').innerHTML = stack('');
+    act([['Scan the QR code', '', scan]]);
+  } else {
+    const bad = Math.random() < .75 ? Math.random() * 5 | 0 : -1, how = pick(['torn', 'wet', 'gone']);
+    cur.bad = bad; cur.how = how;
+    $('ask').textContent = 'Returning. Tap any bad or missing book.';
+    $('pack').innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const b = document.createElement('button'), st = i === bad ? how : 'fine';
+      b.className = 'book'; b.setAttribute('aria-label', `Book ${i + 1}: ${{ fine: 'good condition', torn: 'torn cover', wet: 'stained cover', gone: 'missing' }[st]}`);
+      b.innerHTML = cover(SPINES[(i * 2 + count) % 7], st);
+      b.onclick = () => judge(i === bad, i === bad ? (how === 'gone' ? 'Hilang recorded' : 'Rosak recorded') : 'That book is fine');
+      $('pack').append(b);
+    }
+    act([['All books are good', 'ok', () => judge(bad < 0, bad < 0 ? 'Returned' : how === 'gone' ? 'A book was missing' : 'You missed a damaged book')]]);
+  }
+}
+function scan() {
+  if (busy || !running) return;
+  beep(1400, .1);
+  const same = label(cur.p) === label(cur.who);
+  $('pack').innerHTML = stack(label(cur.p)); $('ask').textContent = `Does it match ${cur.k[0]}?`;
+  act([['Reject', 'no', () => judge(!same, same ? 'That one matched' : 'Right, wrong package')], ['Lend', 'ok', () => judge(same, same ? 'Package lent' : `Mismatch: ${label(cur.p)}`)]]);
+}
+function judge(good, text) {
+  if (busy || !running) return;
+  busy = true;
+  if (good) { served++; $('pts').textContent = served; beep(660, .18, 990); } else { wrong++; left = Math.max(0, left - PENALTY); beep(220, .28, 150); }
+  $('scene').innerHTML = wall + kid(cur.k, good ? 'good' : 'bad').replace('class="in"', '');
+  const s = $('say'); s.className = good ? 'good' : 'bad'; s.textContent = good ? text : `${text}. −${PENALTY} s`; s.hidden = false;
+  setTimeout(() => running && next(), good ? 480 : 1000);
+}
+function tick(now) {
+  if (!running) return;
+  if (!document.hidden) left -= Math.min(.25, (now - last) / 1000);
+  last = now;
+  $('time').textContent = Math.ceil(Math.max(0, left)); $('fill').style.width = Math.max(0, left) / ROUND * 100 + '%'; $('fill').className = left < 8 ? 'low' : '';
+  left <= 0 ? finish() : requestAnimationFrame(tick);
+}
+function begin() {
+  left = ROUND; served = wrong = count = 0; running = true; $('pts').textContent = 0;
+  $('start').hidden = $('end').hidden = true; beep(520, .12); next(); last = performance.now(); requestAnimationFrame(tick);
+  $('acts').firstChild.focus({ preventScroll: true });
+}
+function finish() {
+  running = false; beep(440, .5, 330);
+  let best = 0; try { best = +localStorage.getItem('spbt-best') || 0; if (served > best) localStorage.setItem('spbt-best', served); } catch { /* storage off */ }
+  $('title').textContent = `You served ${served} student${served === 1 ? '' : 's'}`;
+  $('line').textContent = served > best && best ? 'A new best score for this phone.' : served >= 12 ? 'The queue is gone. The Bilik BOSS needs you.' : served >= 6 ? 'A steady shift at the counter.' : 'The queue is still long. Try another shift.';
+  $('e1').textContent = served; $('e2').textContent = wrong; $('e3').textContent = Math.max(best, served);
+  $('end').hidden = false; $('end').scrollTop = 0;
+  $('again').disabled = true; setTimeout(() => $('again').disabled = false, 700); // stops a stray tap restarting the game
+}
+
+/* ---------- set up ---------- */
+$('s1').innerHTML = $('s2').innerHTML = shelf();
+const ic = b => `<svg viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="#1C3E74"/>${b}</svg>`;
+$('how').innerHTML = [
+  [ic(qr(12, 12, 22)), 'Scan the package, then <b>lend</b> it if the Tingkatan matches or <b>reject</b> it.'],
+  [ic(`<g transform="translate(13 9) scale(.28)">${cover('#E0A526', 'torn').replace(/<\/?svg[^>]*>/g, '')}</g>`), 'For returns, <b>tap the book</b> that is torn, stained or missing.'],
+  [ic('<circle cx="23" cy="23" r="12" fill="none" stroke="#6FE0D2" stroke-width="3"/><path d="M23 16v7l5 3" stroke="#6FE0D2" stroke-width="3" fill="none" stroke-linecap="round"/>'), 'A mistake costs <b>3 seconds</b>.']
+].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join('');
+$('mute').innerHTML = speaker(true);
+$('mute').onclick = () => { sound = !sound; $('mute').innerHTML = speaker(sound); $('mute').setAttribute('aria-pressed', !sound); $('mute').setAttribute('aria-label', sound ? 'Turn sound off' : 'Turn sound on'); };
+$('scene').innerHTML = wall;
+$('play').onclick = $('again').onclick = begin;
+if (/^https:\/\//.test(DEMO)) { $('demo').href = DEMO; $('demo').hidden = false; }
+}
+</script>
+</body>
+</html>
